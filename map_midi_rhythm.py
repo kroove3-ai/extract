@@ -81,6 +81,10 @@ def extract_rhythm_from_midi(midi_file: str) -> List[Tuple[float, float]]:
                 rhythm.append((start_time, end_time))
                 del active_notes[msg.note]
     
+    # Close any notes that are still active at the end of the track
+    for note, start_time in active_notes.items():
+        rhythm.append((start_time, current_time))
+    
     return rhythm
 
 
